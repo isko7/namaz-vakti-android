@@ -105,8 +105,14 @@ class AppTest {
         ready(68)
         store.available = 99
         shot(Robolectric.buildActivity(SettingsActivity::class.java).setup().get(), "reglages")
+    }
+
+    /** Sans ouvrir les réglages : ils liraient la vraie dernière version sur Internet. */
+    @Test fun newVersion() {
+        store.available = 99
         Robolectric.buildActivity(StartActivity::class.java).setup()
         assertEquals(99, store.proposed)
+        assertNotNull(org.robolectric.shadows.ShadowAlertDialog.getLatestAlertDialog())
     }
 
     @Test fun notificationAndAlarms() {
