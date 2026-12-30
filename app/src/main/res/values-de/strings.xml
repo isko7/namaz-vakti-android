@@ -26,6 +26,7 @@
     <string name="update_available">Neue Version verfügbar</string>
     <string name="update_tap">Zum Installieren tippen.</string>
     <string name="update_install">Installieren</string>
+    <string name="later">Später</string>
     <string name="update_busy">Wird heruntergeladen…</string>
     <string name="update_failed">Update fehlgeschlagen. Versuche es später noch einmal.</string>
     <string name="update_allow">Erlaube Namaz Vakti, das Update zu installieren, und komm dann zurück.</string>

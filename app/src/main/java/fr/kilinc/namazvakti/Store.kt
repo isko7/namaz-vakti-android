@@ -31,6 +31,11 @@ class Store(context: Context) {
         get() = p.getInt("announced", 0)
         set(v) = p.edit { putInt("announced", v) }
 
+    /** Version déjà proposée à l'ouverture de l'appli. */
+    var proposed: Int
+        get() = p.getInt("proposed", 0)
+        set(v) = p.edit { putInt("proposed", v) }
+
     val cities: List<City>
         get() = p.getString("cities", null)?.let { json ->
             val a = JSONObject(json).getJSONArray("cities")

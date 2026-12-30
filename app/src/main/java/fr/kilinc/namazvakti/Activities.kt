@@ -24,23 +24,9 @@ import android.widget.Toast
 import androidx.core.net.toUri
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import com.google.androidbrowserhelper.trusted.LauncherActivity
 import kotlin.concurrent.thread
 
-/** Icône de l'appli : le site en plein écran ; à la première ouverture, le choix de la ville. */
-class StartActivity : Activity() {
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        Refresh.all(this)
-        startActivity(Intent(this, if (Store(this).city == 0) SettingsActivity::class.java else SiteActivity::class.java))
-        finish()
-    }
-}
-
-/** Le site, par Chrome : même session et mêmes pages gardées que dans le navigateur. */
-class SiteActivity : LauncherActivity()
-
-/** Réglages : ville, notification, widgets, mise à jour. Ouverts à la première ouverture, puis par un appui long sur l'icône. */
+/** Réglages : ville, notification, widgets, mise à jour. Ouverts par « Widgets » dans le menu du site, ou par un appui long sur l'icône. */
 class SettingsActivity : Activity() {
     private val store by lazy { Store(this) }
     private lateinit var page: LinearLayout
@@ -109,8 +95,16 @@ class SettingsActivity : Activity() {
             if (cities.isEmpty()) button(R.string.retry) { load() }
             else button(R.string.choose_city, primary = city == null) { pickCity(cities, store.city) { choose(it) } }
         }
-        if (city == null) return
+        if (city != null) options()
+        page.addView(button(R.string.open, primary = city != null) { startActivity(Intent(this, StartActivity::class.java)); finish() }, space(16))
+        page.addView(TextView(this).apply {
+            text = getString(R.string.version, BuildConfig.VERSION_NAME)
+            gravity = Gravity.CENTER
+            setTextColor(getColor(R.color.muted))
+        }, space(16))
+    }
 
+    private fun options() {
         card {
             addView(Switch(context).apply {
                 text = getString(R.string.notification)
@@ -130,12 +124,6 @@ class SettingsActivity : Activity() {
                 button(R.string.widget_small) { pin(SmallWidget::class.java) }
             }
         }
-        page.addView(button(R.string.open, primary = true) { startActivity(Intent(this, SiteActivity::class.java)); finish() }, space(16))
-        page.addView(TextView(this).apply {
-            text = getString(R.string.version, BuildConfig.VERSION_NAME)
-            gravity = Gravity.CENTER
-            setTextColor(getColor(R.color.muted))
-        }, space(16))
     }
 
     private fun notification(on: Boolean) {
