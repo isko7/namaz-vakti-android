@@ -1,6 +1,5 @@
 <resources>
     <string name="app_name" translatable="false">Namaz Vakti</string>
-    <string name="asset_statements" translatable="false">[{\"relation\":[\"delegate_permission/common.handle_all_urls\"],\"target\":{\"namespace\":\"web\",\"site\":\"https://namaz-vakti.kilinc.fr\"}}]</string>
     <string name="lang">fr</string>
     <string name="settings">Widgets et notification</string>
     <string name="my_city">Ma ville</string>
@@ -28,6 +27,7 @@
     <string name="update_available">Nouvelle version disponible</string>
     <string name="update_tap">Touche pour l\'installer.</string>
     <string name="update_install">Installer</string>
+    <string name="later">Plus tard</string>
     <string name="update_busy">Téléchargement…</string>
     <string name="update_failed">La mise à jour a échoué. Réessaie plus tard.</string>
     <string name="update_allow">Autorise Namaz Vakti à installer sa mise à jour, puis reviens ici.</string>

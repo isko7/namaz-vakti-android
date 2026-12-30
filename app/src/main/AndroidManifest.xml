@@ -13,27 +13,20 @@
 
     <application android:label="@string/app_name" android:icon="@mipmap/ic_launcher" android:theme="@style/App" android:supportsRtl="true"
         android:allowBackup="false">
-        <meta-data android:name="asset_statements" android:resource="@string/asset_statements" />
-
-        <activity android:name=".StartActivity" android:exported="true" android:theme="@android:style/Theme.NoDisplay" android:taskAffinity="" android:excludeFromRecents="true">
+        <!-- Une seule page du site à la fois : l'icône, un widget ou un lien retrouvent celle qui est déjà ouverte. -->
+        <activity android:name=".StartActivity" android:exported="true" android:launchMode="singleTask" android:theme="@style/Site"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
-        </activity>
-
-        <activity android:name=".SiteActivity" android:exported="true" android:theme="@style/Site">
-            <meta-data android:name="android.support.customtabs.trusted.DEFAULT_URL" android:value="https://namaz-vakti.kilinc.fr/" />
-            <meta-data android:name="android.support.customtabs.trusted.STATUS_BAR_COLOR" android:resource="@color/top" />
-            <meta-data android:name="android.support.customtabs.trusted.NAVIGATION_BAR_COLOR" android:resource="@color/bg" />
-            <meta-data android:name="android.support.customtabs.trusted.FALLBACK_STRATEGY" android:value="customtabs" />
             <intent-filter android:autoVerify="true">
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="https" android:host="namaz-vakti.kilinc.fr" />
             </intent-filter>
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
         </activity>
 
         <activity android:name=".SettingsActivity" android:exported="true" android:label="@string/settings">

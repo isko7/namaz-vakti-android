@@ -26,6 +26,7 @@
     <string name="update_available">Nueva versión disponible</string>
     <string name="update_tap">Toca para instalarla.</string>
     <string name="update_install">Instalar</string>
+    <string name="later">Más tarde</string>
     <string name="update_busy">Descargando…</string>
     <string name="update_failed">La actualización ha fallado. Inténtalo más tarde.</string>
     <string name="update_allow">Permite que Namaz Vakti instale su actualización y vuelve aquí.</string>

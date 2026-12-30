@@ -57,22 +57,62 @@ class AppTest {
         File("build/rendu/$name-${android.os.Build.VERSION.SDK_INT}.png").outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
     }
 
-    @Test fun firstOpening() {
-        val start = Robolectric.buildActivity(StartActivity::class.java).create().get()
-        assertEquals(SettingsActivity::class.java.name, shadowOf(start).nextStartedActivity.component!!.className)
-        assertTrue(start.isFinishing)
-        store.saveCities("""{"cities":[{"id":1,"name":"Châteaudun"},{"id":2,"name":"Vendôme"}]}""")
-        val settings = Robolectric.buildActivity(SettingsActivity::class.java).setup().get()
-        shot(settings, "reglages-debut")
-        assertTrue(alarms.isEmpty())
+    /** L'appli s'ouvre sur le site, même sans ville choisie, et se rouvre sur la page où on l'a laissée. */
+    @Test fun site() {
+        val c = Robolectric.buildActivity(StartActivity::class.java).setup()
+        val app = c.get()
+        val web = shadowOf(app.web)
+        assertNull(shadowOf(app).nextStartedActivity)
+        assertEquals("$SITE/", web.lastLoadedUrl)
+        assertTrue(app.web.settings.userAgentString.contains("NamazVaktiApp/"))
+        c.pause().stop()
+        c.newIntent(Intent(Intent.ACTION_MAIN)).restart().resume()
+        assertTrue(!app.isFinishing); assertEquals("$SITE/", web.lastLoadedUrl)
+        // Page de départ : « retour » met l'appli derrière, sans la fermer.
+        @Suppress("DEPRECATION") app.onBackPressed()
+        assertTrue(!app.isFinishing)
+        // Une deuxième ouverture après la fermeture marche aussi.
+        c.pause().stop().destroy()
+        assertEquals("$SITE/", shadowOf(Robolectric.buildActivity(StartActivity::class.java).setup().get().web).lastLoadedUrl)
+    }
+
+    @Test fun links() {
+        val c = Robolectric.buildActivity(StartActivity::class.java).setup()
+        val app = c.get()
+        fun follow(url: String) = app.web.webViewClient.shouldOverrideUrlLoading(app.web, object : android.webkit.WebResourceRequest {
+            override fun getUrl() = android.net.Uri.parse(url)
+            override fun isForMainFrame() = true
+            override fun isRedirect() = false
+            override fun hasGesture() = true
+            override fun getMethod() = "GET"
+            override fun getRequestHeaders() = emptyMap<String, String>()
+        })
+        assertTrue(!follow("$SITE/devices/1"))                       // reste dans l'appli
+        assertTrue(follow("$SITE/appli"))                            // « Widgets » du menu
+        assertEquals(SettingsActivity::class.java.name, shadowOf(app).nextStartedActivity.component!!.className)
+        assertTrue(follow("https://namaz-vakti.kilinc.fr.exemple.com/"))
+        assertEquals(Intent.ACTION_VIEW, shadowOf(app).nextStartedActivity.action)
+        c.newIntent(Intent(Intent.ACTION_VIEW, android.net.Uri.parse("$SITE/devices/2")))
+        assertEquals("$SITE/devices/2", shadowOf(app.web).lastLoadedUrl)
+        c.newIntent(Intent(Intent.ACTION_VIEW, android.net.Uri.parse("https://exemple.com/")))
+        assertEquals("$SITE/devices/2", shadowOf(app.web).lastLoadedUrl)
     }
 
     @Test fun settings() {
+        store.saveCities("""{"cities":[{"id":1,"name":"Châteaudun"},{"id":2,"name":"Vendôme"}]}""")
+        shot(Robolectric.buildActivity(SettingsActivity::class.java).setup().get(), "reglages-debut")
+        assertTrue(alarms.isEmpty())
         ready(68)
         store.available = 99
         shot(Robolectric.buildActivity(SettingsActivity::class.java).setup().get(), "reglages")
-        val start = Robolectric.buildActivity(StartActivity::class.java).create().get()
-        assertEquals(SiteActivity::class.java.name, shadowOf(start).nextStartedActivity.component!!.className)
+    }
+
+    /** Sans ouvrir les réglages : ils liraient la vraie dernière version sur Internet. */
+    @Test fun newVersion() {
+        store.available = 99
+        Robolectric.buildActivity(StartActivity::class.java).setup()
+        assertEquals(99, store.proposed)
+        assertNotNull(org.robolectric.shadows.ShadowAlertDialog.getLatestAlertDialog())
     }
 
     @Test fun notificationAndAlarms() {

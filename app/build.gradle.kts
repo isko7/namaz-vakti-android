@@ -43,7 +43,15 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
     androidResources { generateLocaleConfig = true }
-    testOptions { unitTests { isIncludeAndroidResources = true } }
+    testOptions {
+        unitTests {
+            isIncludeAndroidResources = true
+            all {   // les versions d'Android simulées viennent du même endroit que le reste (settings.gradle.kts)
+                it.systemProperty("robolectric.dependency.repo.id", "miroir")
+                it.systemProperty("robolectric.dependency.repo.url", "https://maven-central.storage-download.googleapis.com/maven2/")
+            }
+        }
+    }
     lint {
         disable += listOf("SpUsage", "MissingTranslation")   // widgets : tailles fixes, sinon le texte déborde avec une grande police
         abortOnError = true
@@ -53,7 +61,7 @@ android {
 kotlin { compilerOptions { jvmTarget = JvmTarget.JVM_17 } }
 
 dependencies {
-    implementation("com.google.androidbrowserhelper:androidbrowserhelper:2.6.2")   // le site en plein écran, par Chrome
+    implementation("androidx.core:core-ktx:1.13.0")
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.robolectric:robolectric:4.16.1")
 }
