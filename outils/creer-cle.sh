@@ -8,6 +8,11 @@ dossier="$HOME/Documents/Namaz Vakti - cle Android"
 fichier="$dossier/cle.p12"
 note="$dossier/mot-de-passe.txt"
 
+# « creer-cle.sh nouvelle » : met l'ancienne clé de côté et en crée une autre. Seulement tant qu'aucune appli n'est installée.
+if [ "${1:-}" = nouvelle ] && [ -d "$dossier" ]; then
+  mv "$dossier" "$dossier (ancienne, $(date +%Y-%m-%d-%H%M%S))"
+fi
+
 if [ -f "$fichier" ]; then
   echo "La clé existe déjà, elle est réutilisée."
 else
@@ -30,13 +35,19 @@ echo "La page GitHub s'ouvre : $page"
 open "$page" || true
 echo
 base64 < "$fichier" | tr -d '\n' | pbcopy
-echo "1. La clé est copiée. Name : ANDROID_KEYSTORE. Colle (Cmd+V) dans « Secret », puis « Add secret »."
-read -r -p "   Ensuite, appuie sur Entrée ici. " _ < /dev/tty
+echo "1/3. SECRET, à coller seulement sur la page GitHub."
+echo "     Name : ANDROID_KEYSTORE"
+echo "     Secret : Cmd+V, puis « Add secret »."
+read -r -p "     Quand c'est enregistré, reviens ici et appuie sur Entrée. " _ < /dev/tty
+echo
 tr -d '\n' < "$note" | pbcopy
-echo "2. Le mot de passe est copié. « New repository secret », Name : ANDROID_KEYSTORE_PASSWORD. Colle, puis « Add secret »."
-read -r -p "   Ensuite, appuie sur Entrée ici. " _ < /dev/tty
+echo "2/3. SECRET, à coller seulement sur la page GitHub (« New repository secret »)."
+echo "     Name : ANDROID_KEYSTORE_PASSWORD"
+echo "     Secret : Cmd+V, puis « Add secret »."
+read -r -p "     Quand c'est enregistré, reviens ici et appuie sur Entrée. " _ < /dev/tty
+echo
 printf %s "$empreinte" | pbcopy
-echo "3. L'empreinte est copiée. Elle n'est pas secrète : colle-la dans la discussion."
-echo "   $empreinte"
+echo "3/3. PAS SECRET : l'empreinte est copiée, colle-la dans la discussion."
+echo "     $empreinte"
 echo
 echo "Garde une copie de ce dossier (clé USB par exemple) : $dossier"
