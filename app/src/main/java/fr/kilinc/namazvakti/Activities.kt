@@ -30,27 +30,155 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import kotlin.concurrent.thread
 
+/** Page de cartes, aux couleurs du site. */
+abstract class PageActivity : Activity() {
+    protected val store by lazy { Store(this) }
+    protected val page by lazy { LinearLayout(this).apply { orientation = LinearLayout.VERTICAL } }
+
+    protected fun scroll() = ScrollView(this).apply {
+        setBackgroundColor(getColor(R.color.bg))
+        clipToPadding = false
+        addView(page)
+        margins(this, top = true)
+    }
+
+    /** Marges de la page, plus les barres du téléphone. */
+    protected fun margins(view: View, top: Boolean) {
+        val p = dp(18)
+        view.setPadding(p, if (top) p else 0, p, p)
+        ViewCompat.setOnApplyWindowInsetsListener(view) { v, insets ->
+            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout())
+            v.setPadding(p + bars.left, if (top) p + bars.top else 0, p + bars.right, p + bars.bottom)
+            insets
+        }
+    }
+
+    protected fun toast(text: Int) = Toast.makeText(this, text, Toast.LENGTH_LONG).show()
+    protected fun space(top: Int) = LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { topMargin = dp(top) }
+
+    protected fun card(content: LinearLayout.() -> Unit) = page.addView(LinearLayout(this).apply {
+        orientation = LinearLayout.VERTICAL
+        val p = dp(16)
+        setPadding(p, p, p, p)
+        background = GradientDrawable().apply { setColor(getColor(R.color.card)); cornerRadius = dp(14).toFloat(); setStroke(dp(1), getColor(R.color.line)) }
+        content()
+    }, space(14))
+
+    protected fun LinearLayout.title(text: Int) = addView(TextView(context).apply { setText(text); textSize = 17f; typeface = Typeface.DEFAULT_BOLD; setTextColor(getColor(R.color.text)) })
+    protected fun LinearLayout.note(text: String) = addView(TextView(context).apply { this.text = text; textSize = 15f; setTextColor(getColor(R.color.muted)) }, space(4))
+    protected fun LinearLayout.button(text: Int, primary: Boolean = false, enabled: Boolean = true, action: () -> Unit) =
+        addView(this@PageActivity.button(text, primary, enabled, action), space(10))
+
+    protected fun button(text: Int, primary: Boolean = false, enabled: Boolean = true, action: () -> Unit): View = Button(this).apply {
+        setText(text)
+        isAllCaps = false
+        textSize = 16f
+        isEnabled = enabled
+        stateListAnimator = null
+        setTextColor(getColor(if (primary) R.color.accent_text else R.color.accent))
+        background = GradientDrawable().apply { setColor(getColor(if (primary) R.color.accent else R.color.accent_soft)); cornerRadius = dp(10).toFloat() }
+        setOnClickListener { action() }
+    }
+}
+
+/** Couleurs et opacité de tous les widgets, puis taille des éléments de chacun. L'aperçu reste en haut pendant les réglages. */
+class LookActivity : PageActivity() {
+    private val preview by lazy { FrameLayout(this) }
+    private var kind = Kind.CLOCK
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        kind = Kind.entries[savedInstanceState?.getInt("kind") ?: intent.getIntExtra("kind", Kind.CLOCK.ordinal)]
+        preview.background = GradientDrawable(GradientDrawable.Orientation.TL_BR, intArrayOf(0xFF7A5C8E.toInt(), 0xFFC98A7A.toInt(), 0xFF5E8C86.toInt())).apply { cornerRadius = dp(14).toFloat() }   // comme un fond d'écran
+        val scroll = ScrollView(this).apply { clipToPadding = false; addView(page) }
+        setContentView(LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setBackgroundColor(getColor(R.color.bg))
+            margins(this, top = true)
+            addView(preview, LinearLayout.LayoutParams(MATCH_PARENT, dp(175)))
+            addView(scroll, LinearLayout.LayoutParams(MATCH_PARENT, 0, 1f))
+        })
+        render()
+    }
+
+    override fun onSaveInstanceState(state: Bundle) {
+        super.onSaveInstanceState(state)
+        state.putInt("kind", kind.ordinal)
+    }
+
+    override fun onStop() {
+        super.onStop()
+        Refresh.all(this)   // réglage fait au clavier ou par un lecteur d'écran
+    }
+
+    private fun draw() {
+        preview.removeAllViews()
+        val state = store.times(store.city)?.at(System.currentTimeMillis()) ?: return
+        val density = resources.displayMetrics.density
+        val w = (resources.displayMetrics.widthPixels / density - 52).coerceAtMost(kind.w.toFloat())   // marges de la page et de l'aperçu
+        val views = Widgets.views(this, state, kind, w, kind.h.toFloat(), store.look, store.opacity, store.sizes(kind))
+        preview.addView(views.apply(applicationContext, preview).apply { importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS },
+            FrameLayout.LayoutParams((w * density).toInt(), dp(kind.h), Gravity.CENTER))
+    }
+
+    private fun render() {
+        page.removeAllViews()
+        card {
+            title(R.string.look)
+            addView(RadioGroup(context).apply {
+                orientation = LinearLayout.HORIZONTAL
+                Look.entries.forEach { look ->
+                    addView(RadioButton(context).apply { id = look.ordinal + 1; setText(look.label); textSize = 15f; setTextColor(getColor(R.color.text)) },
+                        RadioGroup.LayoutParams(0, WRAP_CONTENT, 1f))
+                }
+                check(store.look.ordinal + 1)
+                setOnCheckedChangeListener { _, id -> store.look = Look.entries[id - 1]; draw(); Refresh.all(context) }
+            }, space(8))
+            slider(R.string.opacity_label, 0, 100, store.opacity) { store.opacity = it }
+        }
+        card {
+            title(R.string.sizes)
+            button(kind.label) { pickKind() }
+            val sizes = store.sizes(kind)
+            kind.sizes.keys.forEach { part -> slider(kind.partLabel(part), part.min, part.max, sizes.getValue(part)) { store.setSize(kind, part, it) } }
+            note(getString(R.string.sizes_note))
+            button(R.string.sizes_reset) { store.resetSizes(kind); Refresh.all(context); render() }
+        }
+        draw()
+    }
+
+    private fun pickKind() {
+        AlertDialog.Builder(this).setTitle(R.string.sizes)
+            .setSingleChoiceItems(Kind.entries.map { getString(it.label) }.toTypedArray(), kind.ordinal) { dialog, i -> dialog.dismiss(); kind = Kind.entries[i]; render() }
+            .show()
+    }
+
+    /** Curseur en %, de 5 en 5. */
+    private fun LinearLayout.slider(name: Int, min: Int, max: Int, start: Int, set: (Int) -> Unit) {
+        val label = TextView(context).apply { textSize = 15f; setTextColor(getColor(R.color.muted)) }
+        fun show(value: Int) { label.text = getString(R.string.percent, getString(name), value) }
+        show(start)
+        addView(label, space(10))
+        addView(SeekBar(context).apply {
+            this.max = (max - min) / 5
+            progress = (start - min) / 5
+            contentDescription = getString(name)
+            setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
+                override fun onProgressChanged(bar: SeekBar, value: Int, user: Boolean) { if (user) { set(min + value * 5); show(min + value * 5); draw() } }
+                override fun onStartTrackingTouch(bar: SeekBar) {}
+                override fun onStopTrackingTouch(bar: SeekBar) = Refresh.all(context)
+            })
+        }, space(2))
+    }
+}
+
 /** Réglages : ville, notification, widgets, mise à jour. Ouverts par « Widgets » dans le menu du site, ou par un appui long sur l'icône. */
-class SettingsActivity : Activity() {
-    private val store by lazy { Store(this) }
-    private lateinit var page: LinearLayout
+class SettingsActivity : PageActivity() {
     private var busy = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        page = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
-        setContentView(ScrollView(this).apply {
-            setBackgroundColor(getColor(R.color.bg))
-            clipToPadding = false
-            addView(page)
-            val p = dp(18)
-            setPadding(p, p, p, p)
-            ViewCompat.setOnApplyWindowInsetsListener(this) { v, insets ->
-                val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout())
-                v.setPadding(p + bars.left, p + bars.top, p + bars.right, p + bars.bottom)
-                insets
-            }
-        })
+        setContentView(scroll())
         load()
     }
 
@@ -120,7 +248,11 @@ class SettingsActivity : Activity() {
             }, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT))
             note(getString(R.string.notification_note))
         }
-        card { look() }
+        card {
+            title(R.string.look)
+            note(getString(R.string.look_note))
+            button(R.string.look_open) { startActivity(Intent(context, LookActivity::class.java)) }
+        }
         card {
             title(R.string.widgets)
             note(getString(R.string.widgets_note))
@@ -128,47 +260,6 @@ class SettingsActivity : Activity() {
                 Kind.entries.forEach { kind -> button(kind.button) { pin(kind.type) } }
             }
         }
-    }
-
-    /** Couleurs et opacité de tous les widgets, avec un aperçu. */
-    private fun LinearLayout.look() {
-        title(R.string.look)
-        val preview = FrameLayout(context)
-        fun draw() {
-            preview.removeAllViews()
-            val state = store.times(store.city)?.at(System.currentTimeMillis()) ?: return
-            val density = resources.displayMetrics.density
-            val w = (resources.displayMetrics.widthPixels / density - 92).coerceAtMost(330f)   // marges de la page, de la carte et de l'aperçu
-            preview.addView(Widgets.views(context, state, Kind.CLOCK, w, 155f, store.look, store.opacity).apply(applicationContext, preview),
-                FrameLayout.LayoutParams((w * density).toInt(), dp(155), Gravity.CENTER))
-        }
-        preview.background = GradientDrawable(GradientDrawable.Orientation.TL_BR, intArrayOf(0xFF7A5C8E.toInt(), 0xFFC98A7A.toInt(), 0xFF5E8C86.toInt())).apply { cornerRadius = dp(14).toFloat() }   // comme un fond d'écran
-        preview.setPadding(dp(8), dp(10), dp(8), dp(10))
-        addView(preview, space(10))
-        addView(RadioGroup(context).apply {
-            orientation = LinearLayout.HORIZONTAL
-            Look.entries.forEach { look ->
-                addView(RadioButton(context).apply { id = look.ordinal + 1; setText(look.label); textSize = 15f; setTextColor(getColor(R.color.text)) },
-                    RadioGroup.LayoutParams(0, WRAP_CONTENT, 1f))
-            }
-            check(store.look.ordinal + 1)
-            setOnCheckedChangeListener { _, id -> store.look = Look.entries[id - 1]; draw(); Refresh.all(context) }
-        }, space(8))
-        val label = TextView(context).apply { textSize = 15f; setTextColor(getColor(R.color.muted)) }
-        fun value() { label.text = getString(R.string.opacity, store.opacity) }
-        value()
-        addView(label, space(8))
-        addView(SeekBar(context).apply {
-            max = 20
-            progress = store.opacity / 5
-            contentDescription = getString(R.string.opacity_label)
-            setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
-                override fun onProgressChanged(bar: SeekBar, value: Int, user: Boolean) { if (user) { store.opacity = value * 5; value(); draw() } }
-                override fun onStartTrackingTouch(bar: SeekBar) {}
-                override fun onStopTrackingTouch(bar: SeekBar) = Refresh.all(context)
-            })
-        }, space(4))
-        draw()
     }
 
     private fun notification(on: Boolean) {
@@ -205,34 +296,6 @@ class SettingsActivity : Activity() {
             val ok = runCatching { Update.install(applicationContext) }.isSuccess
             runOnUiThread { busy = false; if (!ok) toast(R.string.update_failed); if (!isDestroyed) render() }
         }
-    }
-
-    // ---------------------------------------------------------------- éléments de la page
-    private fun toast(text: Int) = Toast.makeText(this, text, Toast.LENGTH_LONG).show()
-    private fun space(top: Int) = LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { topMargin = dp(top) }
-
-    private fun card(content: LinearLayout.() -> Unit) = page.addView(LinearLayout(this).apply {
-        orientation = LinearLayout.VERTICAL
-        val p = dp(16)
-        setPadding(p, p, p, p)
-        background = GradientDrawable().apply { setColor(getColor(R.color.card)); cornerRadius = dp(14).toFloat(); setStroke(dp(1), getColor(R.color.line)) }
-        content()
-    }, space(14))
-
-    private fun LinearLayout.title(text: Int) = addView(TextView(context).apply { setText(text); textSize = 17f; typeface = Typeface.DEFAULT_BOLD; setTextColor(getColor(R.color.text)) })
-    private fun LinearLayout.note(text: String) = addView(TextView(context).apply { this.text = text; textSize = 15f; setTextColor(getColor(R.color.muted)) }, space(4))
-    private fun LinearLayout.button(text: Int, primary: Boolean = false, enabled: Boolean = true, action: () -> Unit) =
-        addView(this@SettingsActivity.button(text, primary, enabled, action), space(10))
-
-    private fun button(text: Int, primary: Boolean = false, enabled: Boolean = true, action: () -> Unit): View = Button(this).apply {
-        setText(text)
-        isAllCaps = false
-        textSize = 16f
-        isEnabled = enabled
-        stateListAnimator = null
-        setTextColor(getColor(if (primary) R.color.accent_text else R.color.accent))
-        background = GradientDrawable().apply { setColor(getColor(if (primary) R.color.accent else R.color.accent_soft)); cornerRadius = dp(10).toFloat() }
-        setOnClickListener { action() }
     }
 }
 

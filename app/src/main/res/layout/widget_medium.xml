@@ -13,11 +13,11 @@
                 <TextView android:id="@+id/prayer" style="@style/W" android:textSize="15dp" />
                 <TextView android:id="@+id/time" style="@style/W.Bold" android:textSize="34dp" />
             </LinearLayout>
-            <FrameLayout android:layout_width="144dp" android:layout_height="66dp">
-                <ImageView android:id="@+id/box" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:importantForAccessibility="no" />
-                <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:gravity="center">
-                    <Chronometer android:id="@+id/countdown" style="@style/W.Bold" android:textAlignment="center" android:gravity="center" android:textSize="27dp" />
-                    <TextView android:id="@+id/label" style="@style/W" android:textAlignment="center" android:gravity="center" android:textSize="11.5dp" android:alpha=".9" android:layout_marginTop="-1dp" />
+            <FrameLayout android:layout_width="wrap_content" android:layout_height="wrap_content">
+                <ImageView android:id="@+id/box" android:layout_width="wrap_content" android:layout_height="wrap_content" android:importantForAccessibility="no" />
+                <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center" android:orientation="vertical">
+                    <Chronometer android:id="@+id/countdown" style="@style/W.Bold" android:layout_width="wrap_content" android:layout_gravity="center" android:gravity="center" android:textSize="27dp" android:ellipsize="none" />
+                    <TextView android:id="@+id/label" style="@style/W" android:layout_width="wrap_content" android:layout_gravity="center" android:textSize="11.5dp" android:alpha=".9" android:layout_marginTop="-1dp" />
                 </LinearLayout>
             </FrameLayout>
         </LinearLayout>

@@ -26,8 +26,22 @@
     <string name="look_sky">Cielo</string>
     <string name="look_light">Claro</string>
     <string name="look_dark">Oscuro</string>
-    <string name="opacity">Opacidad del fondo: %1$d %%</string>
     <string name="opacity_label">Opacidad del fondo</string>
+    <string name="look_note">Colores, opacidad y tamaño de cada elemento.</string>
+    <string name="look_open">Personalizar los widgets</string>
+    <string name="percent">%1$s: %2$d %%</string>
+    <string name="sizes">Tamaño de los elementos</string>
+    <string name="sizes_note" formatted="false">Si falta espacio, agrandar un elemento reduce los vecinos. Mezquita al 0 %: oculta.</string>
+    <string name="sizes_reset">Tamaños iniciales</string>
+    <string name="part_date">Fechas</string>
+    <string name="part_hour">Hora</string>
+    <string name="part_next">Próxima oración</string>
+    <string name="part_timer">Cuenta atrás</string>
+    <string name="part_row">Horarios del día</string>
+    <string name="part_mosque">Mezquita</string>
+    <string name="part_city_timer">Ciudad y cuenta atrás</string>
+    <string name="part_city_date">Ciudad y fecha</string>
+    <string name="part_city_next">Ciudad y próxima oración</string>
     <string name="widget_waiting">Esperando conexión.\nToca para abrir.</string>
     <string name="open">Abrir Namaz Vakti</string>
     <string name="version">Versión %1$s</string>

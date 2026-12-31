@@ -75,11 +75,27 @@ class RenderTest {
         view.measure(View.MeasureSpec.makeMeasureSpec((w * d).toInt(), View.MeasureSpec.EXACTLY),
             if (h == 0) View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED) else View.MeasureSpec.makeMeasureSpec((h * d).toInt(), View.MeasureSpec.EXACTLY))
         view.layout(0, 0, view.measuredWidth, view.measuredHeight)
+        if ("vide" !in name && "notif" !in name) uncut(name, view)
         val bitmap = Bitmap.createBitmap(view.measuredWidth, view.measuredHeight, Bitmap.Config.ARGB_8888)
         view.draw(Canvas(bitmap))
         File("build/rendu").mkdirs()
         File("build/rendu/$name.png").outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
         return bitmap
+    }
+
+    /** Chaque texte tient en entier dans sa case, et chaque case dans son parent. */
+    private fun uncut(name: String, view: View) {
+        if (view.visibility != View.VISIBLE) return
+        val what = "$name ${if (view.id > 0) context.resources.getResourceEntryName(view.id) else ""}"
+        (view.parent as? android.view.ViewGroup)?.takeIf { it.width > 0 }?.let {
+            assertTrue("$what sort : ${view.left},${view.top},${view.right},${view.bottom} dans ${it.width}x${it.height}", view.left >= -1 && view.top >= -1 && view.right <= it.width + 1 && view.bottom <= it.height + 1)
+        }
+        if (view is android.widget.TextView && view.text.isNotEmpty()) {
+            val need = view.paint.measureText(view.text.toString())
+            assertTrue("$what coupé : ${view.text} $need > ${view.width}", need <= view.width - view.paddingLeft - view.paddingRight + 2)
+            assertTrue("$what coupé en hauteur : ${view.layout.height} > ${view.height}", view.layout.height <= view.height + 2)
+        }
+        if (view is android.view.ViewGroup) for (i in 0 until view.childCount) uncut(name, view.getChildAt(i))
     }
 
     private fun at(hms: String, lang: String) = city(lang).at(ms(hms))!!
@@ -103,6 +119,16 @@ class RenderTest {
         save("$lang-clock-haut", Widgets.views(context, at("22:10:00", lang), Kind.CLOCK, 380f, 220f), 380, 220)
         for (look in listOf(Look.LIGHT, Look.DARK)) for (opacity in listOf(100, 50)) for (kind in Kind.entries)
             save("$lang-${look.name.lowercase()}-$opacity-${kind.name.lowercase()}", Widgets.views(context, at("16:36:40", lang), kind, kind.w.toFloat(), kind.h.toFloat(), look, opacity), kind.w, kind.h)
+        // Tailles réglées : chaque élément au plus petit et au plus grand, puis tout ensemble ; rien ne doit être coupé.
+        for (kind in Kind.entries) {
+            val all = listOf("min", "max").associateWith { name -> kind.sizes.keys.associateWith { if (name == "min") it.min else it.max } }
+            val each = kind.sizes.keys.associate { "max-${it.name.lowercase()}" to kind.sizes + (it to it.max) }
+            for ((name, sizes) in all + each) for (hms in listOf("11:51:05", "07:20:00")) for (small in listOf(false, true)) {
+                val w = if (small) kind.w * 4 / 5 else kind.w
+                val h = if (small) kind.h * 4 / 5 else kind.h
+                save("$lang-taille-${kind.name.lowercase()}-$name${if (hms < "10") "-matin" else ""}${if (small) "-serre" else ""}", Widgets.views(context, at(hms, lang), kind, w.toFloat(), h.toFloat(), sizes = sizes), w, h)
+            }
+        }
         save("$lang-vide", RemoteViews(context.packageName, R.layout.widget_empty), 155, 155)
     }
 

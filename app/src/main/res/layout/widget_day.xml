@@ -2,5 +2,5 @@
     android:layout_height="match_parent" android:background="@drawable/widget_night" android:clipToOutline="true" android:theme="@style/Widget" android:layoutDirection="ltr">
     <ImageView android:id="@+id/sky" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:importantForAccessibility="no" />
     <LinearLayout android:id="@+id/row" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="horizontal"
-        android:gravity="center_vertical" android:layoutDirection="locale" />
+        android:gravity="center_vertical" android:paddingStart="6dp" android:paddingEnd="6dp" android:layoutDirection="locale" />
 </FrameLayout>
