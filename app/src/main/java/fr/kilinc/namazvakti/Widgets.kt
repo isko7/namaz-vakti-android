@@ -176,7 +176,7 @@ private class Drawing(private val context: Context, private val state: Now, kind
         val date = Instant.ofEpochMilli(state.millis).atZone(ZoneId.systemDefault()).toLocalDate()
         val locale = locale()
         views.setTextViewText(R.id.date, date.format(DateTimeFormatter.ofPattern(DateFormat.getBestDateTimePattern(locale, "EEEEdMMMM"), locale)).replaceFirstChar { it.titlecase(locale) })
-        val hijri = state.city.days.find { it.date == date }?.hijri.orEmpty()
+        val hijri = state.city.days.find { it.date == date }?.hijriFull.orEmpty()
         views.setTextViewText(R.id.hijri, hijri)
         views.setViewVisibility(R.id.hijri, if (hijri.isEmpty() || h < 148) View.GONE else View.VISIBLE)
         views.size(R.id.clock, ((w - 24 - 134 - 10) / 4.05f).coerceIn(22f, 42f))   // « 23:59:59 » sur la largeur libre

@@ -6,9 +6,9 @@
         <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal">
             <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:orientation="vertical" android:gravity="center_vertical"
                 android:paddingStart="4dp" android:paddingEnd="6dp">
-                <TextView android:id="@+id/date" style="@style/W.Bold" android:layout_height="20dp" android:gravity="center_vertical" android:autoSizeTextType="uniform"
-                    android:autoSizeMinTextSize="10dp" android:autoSizeMaxTextSize="15.5dp" android:autoSizeStepGranularity="0.5dp" />
-                <TextView android:id="@+id/hijri" style="@style/W" android:textSize="12.5dp" android:alpha=".9" />
+                <TextView android:id="@+id/date" style="@style/W.Bold" android:layout_height="18dp" android:gravity="center_vertical" android:autoSizeTextType="uniform"
+                    android:autoSizeMinTextSize="10dp" android:autoSizeMaxTextSize="14dp" android:autoSizeStepGranularity="0.5dp" />
+                <TextView android:id="@+id/hijri" style="@style/W" android:textSize="11.5dp" android:alpha=".9" />
                 <TextClock android:id="@+id/clock" style="@style/W.Bold" android:textSize="38dp" android:ellipsize="none" android:format24Hour="HH:mm:ss" android:format12Hour="HH:mm:ss" />
             </LinearLayout>
             <LinearLayout android:id="@+id/right" android:layout_width="134dp" android:layout_height="match_parent" android:orientation="vertical">

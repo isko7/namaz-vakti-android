@@ -36,7 +36,7 @@ class RenderTest {
 
     private fun city(lang: String = "fr") = CityTimes(1, "Châteaudun", lang, PRAYERS.zip(names.getValue(lang)).toMap(), (28..31).map { d ->
         val day = LocalDate.of(2026, 12, d)
-        Day(day, hours, hours.mapValues { LocalDateTime.parse("${day}T${it.value}").atZone(paris).toEpochSecond() }, "${d - 9} Recep")
+        Day(day, hours, hours.mapValues { LocalDateTime.parse("${day}T${it.value}").atZone(paris).toEpochSecond() }, "${d - 9} Recep", "${d - 9} Recep 1448")
     })
     private fun time(hms: String, day: Int = 29) = LocalDateTime.parse("2026-12-${day}T$hms").atZone(paris).toEpochSecond()
 
