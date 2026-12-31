@@ -16,8 +16,12 @@ import android.view.View
 import android.view.ViewGroup.LayoutParams.MATCH_PARENT
 import android.view.ViewGroup.LayoutParams.WRAP_CONTENT
 import android.widget.Button
+import android.widget.FrameLayout
 import android.widget.LinearLayout
+import android.widget.RadioButton
+import android.widget.RadioGroup
 import android.widget.ScrollView
+import android.widget.SeekBar
 import android.widget.Switch
 import android.widget.TextView
 import android.widget.Toast
@@ -116,6 +120,7 @@ class SettingsActivity : Activity() {
             }, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT))
             note(getString(R.string.notification_note))
         }
+        card { look() }
         card {
             title(R.string.widgets)
             note(getString(R.string.widgets_note))
@@ -123,6 +128,47 @@ class SettingsActivity : Activity() {
                 Kind.entries.forEach { kind -> button(kind.button) { pin(kind.type) } }
             }
         }
+    }
+
+    /** Couleurs et opacité de tous les widgets, avec un aperçu. */
+    private fun LinearLayout.look() {
+        title(R.string.look)
+        val preview = FrameLayout(context)
+        fun draw() {
+            preview.removeAllViews()
+            val state = store.times(store.city)?.at(System.currentTimeMillis()) ?: return
+            val density = resources.displayMetrics.density
+            val w = (resources.displayMetrics.widthPixels / density - 92).coerceAtMost(330f)   // marges de la page, de la carte et de l'aperçu
+            preview.addView(Widgets.views(context, state, Kind.CLOCK, w, 155f, store.look, store.opacity).apply(applicationContext, preview),
+                FrameLayout.LayoutParams((w * density).toInt(), dp(155), Gravity.CENTER))
+        }
+        preview.background = GradientDrawable(GradientDrawable.Orientation.TL_BR, intArrayOf(0xFF7A5C8E.toInt(), 0xFFC98A7A.toInt(), 0xFF5E8C86.toInt())).apply { cornerRadius = dp(14).toFloat() }   // comme un fond d'écran
+        preview.setPadding(dp(8), dp(10), dp(8), dp(10))
+        addView(preview, space(10))
+        addView(RadioGroup(context).apply {
+            orientation = LinearLayout.HORIZONTAL
+            Look.entries.forEach { look ->
+                addView(RadioButton(context).apply { id = look.ordinal + 1; setText(look.label); textSize = 15f; setTextColor(getColor(R.color.text)) },
+                    RadioGroup.LayoutParams(0, WRAP_CONTENT, 1f))
+            }
+            check(store.look.ordinal + 1)
+            setOnCheckedChangeListener { _, id -> store.look = Look.entries[id - 1]; draw(); Refresh.all(context) }
+        }, space(8))
+        val label = TextView(context).apply { textSize = 15f; setTextColor(getColor(R.color.muted)) }
+        fun value() { label.text = getString(R.string.opacity, store.opacity) }
+        value()
+        addView(label, space(8))
+        addView(SeekBar(context).apply {
+            max = 20
+            progress = store.opacity / 5
+            contentDescription = getString(R.string.opacity_label)
+            setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
+                override fun onProgressChanged(bar: SeekBar, value: Int, user: Boolean) { if (user) { store.opacity = value * 5; value(); draw() } }
+                override fun onStartTrackingTouch(bar: SeekBar) {}
+                override fun onStopTrackingTouch(bar: SeekBar) = Refresh.all(context)
+            })
+        }, space(4))
+        draw()
     }
 
     private fun notification(on: Boolean) {

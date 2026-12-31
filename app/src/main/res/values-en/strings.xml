@@ -20,6 +20,14 @@
     <string name="widget_day_name">Today\'s times, one line</string>
     <string name="widget_line_name">Next adhan, one line</string>
     <string name="widget_mini_name">Next adhan, mini</string>
+    <string name="widget_clock">Add the widget with the clock</string>
+    <string name="widget_clock_name">Clock and today\'s times</string>
+    <string name="look">Widget appearance</string>
+    <string name="look_sky">Sky</string>
+    <string name="look_light">Light</string>
+    <string name="look_dark">Dark</string>
+    <string name="opacity">Background opacity: %1$d%%</string>
+    <string name="opacity_label">Background opacity</string>
     <string name="widget_waiting">Waiting for a connection.\nTap to open.</string>
     <string name="open">Open Namaz Vakti</string>
     <string name="version">Version %1$s</string>

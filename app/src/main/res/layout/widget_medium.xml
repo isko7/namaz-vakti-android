@@ -21,7 +21,7 @@
                 </LinearLayout>
             </FrameLayout>
         </LinearLayout>
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:background="@drawable/row" android:layoutDirection="locale" android:padding="4dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:id="@+id/strip" android:background="@drawable/row" android:layoutDirection="locale" android:padding="4dp">
             <LinearLayout android:id="@+id/cell1" style="@style/Cell">
                 <TextView android:id="@+id/name1" style="@style/CellName" />
                 <TextView android:id="@+id/time1" style="@style/W.Bold" android:textAlignment="center" android:gravity="center" android:textSize="13.5dp" />

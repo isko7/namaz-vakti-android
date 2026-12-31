@@ -13,6 +13,13 @@ import android.graphics.Shader
 import androidx.core.graphics.createBitmap
 import androidx.core.graphics.withTranslation
 
+/** Couleurs des widgets. Le bloc du compte à rebours reste sombre partout : blanc, orange et rouge s'y lisent toujours. */
+enum class Look(val label: Int, val background: Int?, val text: Int, val past: Int, val next: Int, val strip: Int, val cell: Int, val mosque: Int) {
+    SKY(R.string.look_sky, null, -1, 0x9EFFFFFF.toInt(), 0xFF1F4F8C.toInt(), R.drawable.row, R.drawable.cell_next, 160),
+    LIGHT(R.string.look_light, 0xFFF7F9FC.toInt(), 0xFF1D2330.toInt(), 0x991D2330.toInt(), -1, R.drawable.row_light, R.drawable.cell_next_light, 34),
+    DARK(R.string.look_dark, 0xFF12181F.toInt(), -1, 0x9EFFFFFF.toInt(), 0xFF1F4F8C.toInt(), R.drawable.row_dark, R.drawable.cell_next, 160),
+}
+
 /** Dessins des widgets : ciel avec la mosquée, et bloc du compte à rebours avec son contour. Couleurs et tracés de hero.js et style.css. */
 object Sky {
     const val HALO = 4f    // dp autour du bloc, pour le halo rouge
@@ -40,14 +47,14 @@ object Sky {
     }
 
     /** w, h, mosque… en dp ; density : pixels par dp. mosqueX : bord gauche de la mosquée, mosqueY : son pied. */
-    fun background(sun: Double, w: Float, h: Float, density: Float, mosqueX: Float, mosqueY: Float, mosqueW: Float): Bitmap {
+    fun background(sun: Double, w: Float, h: Float, density: Float, mosqueX: Float, mosqueY: Float, mosqueW: Float, look: Look = Look.SKY): Bitmap {
         val bitmap = createBitmap((w * density).toInt().coerceAtLeast(1), (h * density).toInt().coerceAtLeast(1))
         val canvas = Canvas(bitmap)
         canvas.scale(density, density)
-        val (top, bottom) = colors(sun)
+        val (top, bottom) = look.background?.let { it to it } ?: colors(sun)
         canvas.drawPaint(Paint().apply { shader = LinearGradient(0f, 0f, 0f, h, top, bottom, Shader.TileMode.CLAMP); isDither = true })
         val night = ((-sun - 0.05) / 0.25).coerceIn(0.0, 1.0)
-        if (night > 0) {
+        if (night > 0 && look == Look.SKY) {
             var seed = 7L
             fun random() = ((seed * 16807 % 2147483647).also { seed = it }) / 2147483647f
             val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.WHITE; alpha = (night * 170).toInt() }
@@ -56,7 +63,7 @@ object Sky {
         val scale = mosqueW / 118f
         canvas.withTranslation(mosqueX + 59 * scale, mosqueY) {
             scale(scale, scale)
-            drawPath(MOSQUE, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = mix(top, 0xFF060D20.toInt(), .55); alpha = 160 })
+            drawPath(MOSQUE, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = mix(top, 0xFF060D20.toInt(), .55); alpha = look.mosque })
         }
         return bitmap
     }
@@ -73,14 +80,14 @@ object Sky {
     }
 
     /** Bloc de w × h dp, avec HALO dp de marge autour. Le contour part du haut, au milieu, et avance dans le sens horaire. */
-    fun box(state: Now, w: Float, h: Float, density: Float): Bitmap {
+    fun box(state: Now, w: Float, h: Float, density: Float, look: Look = Look.SKY): Bitmap {
         val bitmap = createBitmap(((w + 2 * HALO) * density).toInt().coerceAtLeast(1), ((h + 2 * HALO) * density).toInt().coerceAtLeast(1))
         val canvas = Canvas(bitmap)
         canvas.scale(density, density)
         canvas.translate(HALO, HALO)
         val twilight = state.sun > -.25 && state.sun < .25   // bas du ciel orange : bloc plus sombre pour rester lisible
         val paint = Paint(Paint.ANTI_ALIAS_FLAG)
-        paint.color = Color.argb(if (twilight) 153 else 107, 6, 14, 34)
+        paint.color = if (look == Look.LIGHT) 0xFF24406B.toInt() else Color.argb(if (twilight || look == Look.DARK) 153 else 107, 6, 14, 34)
         val corner = (h / 2).coerceAtMost(14f)
         canvas.drawRoundRect(0f, 0f, w, h, corner, corner, paint)
         paint.style = Paint.Style.STROKE

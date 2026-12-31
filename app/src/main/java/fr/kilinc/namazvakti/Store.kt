@@ -18,6 +18,14 @@ class Store(context: Context) {
         get() = p.getBoolean("notification", false)
         set(v) = p.edit { putBoolean("notification", v) }
 
+    /** Aspect de tous les widgets : couleurs, et opacité du fond en %. */
+    var look: Look
+        get() = Look.entries.getOrElse(p.getInt("look", 0)) { Look.SKY }
+        set(v) = p.edit { putInt("look", v.ordinal) }
+    var opacity: Int
+        get() = p.getInt("opacity", 100)
+        set(v) = p.edit { putInt("opacity", v) }
+
     /** Horaire dont la notification a été balayée : elle revient au suivant. */
     var dismissed: Long
         get() = p.getLong("dismissed", 0)

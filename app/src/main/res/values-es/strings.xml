@@ -20,6 +20,14 @@
     <string name="widget_day_name">Horarios del día, una línea</string>
     <string name="widget_line_name">Próximo adhan, una línea</string>
     <string name="widget_mini_name">Próximo adhan, mini</string>
+    <string name="widget_clock">Añadir el widget con la hora</string>
+    <string name="widget_clock_name">Hora y horarios del día</string>
+    <string name="look">Aspecto de los widgets</string>
+    <string name="look_sky">Cielo</string>
+    <string name="look_light">Claro</string>
+    <string name="look_dark">Oscuro</string>
+    <string name="opacity">Opacidad del fondo: %1$d %%</string>
+    <string name="opacity_label">Opacidad del fondo</string>
     <string name="widget_waiting">Esperando conexión.\nToca para abrir.</string>
     <string name="open">Abrir Namaz Vakti</string>
     <string name="version">Versión %1$s</string>
