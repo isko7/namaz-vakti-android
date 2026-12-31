@@ -26,8 +26,22 @@
     <string name="look_sky">السماء</string>
     <string name="look_light">فاتح</string>
     <string name="look_dark">داكن</string>
-    <string name="opacity">عتامة الخلفية: %1$d%%</string>
     <string name="opacity_label">عتامة الخلفية</string>
+    <string name="look_note">الألوان والعتامة وحجم كل عنصر.</string>
+    <string name="look_open">تخصيص الأدوات</string>
+    <string name="percent">%1$s: %2$d%%</string>
+    <string name="sizes">حجم العناصر</string>
+    <string name="sizes_note" formatted="false">إذا ضاق المكان، فتكبير عنصر يصغّر ما بجانبه. المسجد عند 0%: مخفي.</string>
+    <string name="sizes_reset">الأحجام الأصلية</string>
+    <string name="part_date">التواريخ</string>
+    <string name="part_hour">الساعة</string>
+    <string name="part_next">الصلاة القادمة</string>
+    <string name="part_timer">العد التنازلي</string>
+    <string name="part_row">مواقيت اليوم</string>
+    <string name="part_mosque">المسجد</string>
+    <string name="part_city_timer">المدينة والعد التنازلي</string>
+    <string name="part_city_date">المدينة والتاريخ</string>
+    <string name="part_city_next">المدينة والصلاة القادمة</string>
     <string name="widget_waiting">بانتظار الاتصال.\nالمس للفتح.</string>
     <string name="open">فتح Namaz Vakti</string>
     <string name="version">الإصدار %1$s</string>

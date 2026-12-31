@@ -105,6 +105,7 @@ class AppTest {
         ready(68)
         store.available = 99
         shot(Robolectric.buildActivity(SettingsActivity::class.java).setup().get(), "reglages")
+        for (kind in Kind.entries) shot(Robolectric.buildActivity(LookActivity::class.java, Intent().putExtra("kind", kind.ordinal)).setup().get(), "aspect-${kind.name.lowercase()}")
     }
 
     /** Sans ouvrir les réglages : ils liraient la vraie dernière version sur Internet. */
@@ -160,7 +161,7 @@ class AppTest {
         shadowOf(context.packageManager).addIntentFilterForActivity(alarmApp, android.content.IntentFilter(android.provider.AlarmClock.ACTION_SHOW_ALARMS).apply { addCategory(Intent.CATEGORY_DEFAULT) })
         store.look = Look.LIGHT; store.opacity = 40
         Refresh.all(context)
-        manager.getViewFor(clock).findViewById<android.view.View>(R.id.clock).performClick()
+        manager.getViewFor(clock).findViewById<android.view.View>(R.id.left).performClick()
         assertEquals(android.provider.AlarmClock.ACTION_SHOW_ALARMS, phone.nextStartedActivity.action)
         assertEquals("20 Recep 1448", store.times(1)!!.days[0].hijriFull)
         manager.getViewFor(clock).performClick()

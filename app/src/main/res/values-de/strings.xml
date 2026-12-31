@@ -26,8 +26,22 @@
     <string name="look_sky">Himmel</string>
     <string name="look_light">Hell</string>
     <string name="look_dark">Dunkel</string>
-    <string name="opacity">Deckkraft des Hintergrunds: %1$d %%</string>
     <string name="opacity_label">Deckkraft des Hintergrunds</string>
+    <string name="look_note">Farben, Deckkraft und Größe jedes Elements.</string>
+    <string name="look_open">Widgets anpassen</string>
+    <string name="percent">%1$s: %2$d %%</string>
+    <string name="sizes">Größe der Elemente</string>
+    <string name="sizes_note" formatted="false">Reicht der Platz nicht, verkleinert ein größeres Element seine Nachbarn. Moschee bei 0 %: ausgeblendet.</string>
+    <string name="sizes_reset">Standardgrößen</string>
+    <string name="part_date">Daten</string>
+    <string name="part_hour">Uhrzeit</string>
+    <string name="part_next">Nächstes Gebet</string>
+    <string name="part_timer">Countdown</string>
+    <string name="part_row">Zeiten des Tages</string>
+    <string name="part_mosque">Moschee</string>
+    <string name="part_city_timer">Stadt und Countdown</string>
+    <string name="part_city_date">Stadt und Datum</string>
+    <string name="part_city_next">Stadt und nächstes Gebet</string>
     <string name="widget_waiting">Warten auf Verbindung.\nZum Öffnen tippen.</string>
     <string name="open">Namaz Vakti öffnen</string>
     <string name="version">Version %1$s</string>

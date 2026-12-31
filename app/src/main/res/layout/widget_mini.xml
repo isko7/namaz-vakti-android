@@ -1,15 +1,15 @@
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@android:id/background" android:layout_width="match_parent"
     android:layout_height="match_parent" android:background="@drawable/widget_night" android:clipToOutline="true" android:theme="@style/Widget" android:layoutDirection="ltr">
     <ImageView android:id="@+id/sky" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:importantForAccessibility="no" />
-    <LinearLayout android:id="@+id/row" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">
-        <LinearLayout android:layout_width="match_parent" android:layout_height="20dp" android:orientation="horizontal" android:gravity="center_vertical"
-            android:paddingStart="8dp" android:paddingEnd="8dp">
-            <TextView android:id="@+id/prayer" style="@style/W" android:layout_width="0dp" android:layout_weight="1" android:textSize="13.5dp" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:gravity="center_vertical">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical"
+            android:paddingStart="13dp" android:paddingEnd="13dp">
+            <TextView android:id="@+id/prayer" style="@style/W" android:layout_width="0dp" android:layout_weight="1" android:textSize="14dp" />
             <TextView android:id="@+id/time" style="@style/W.Bold" android:layout_width="wrap_content" android:textSize="14dp" />
         </LinearLayout>
-        <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
-            <ImageView android:id="@+id/box" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:importantForAccessibility="no" />
-            <Chronometer android:id="@+id/countdown" style="@style/W.Bold" android:layout_height="match_parent" android:textAlignment="center" android:gravity="center" android:textSize="19dp" />
+        <FrameLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center">
+            <ImageView android:id="@+id/box" android:layout_width="wrap_content" android:layout_height="wrap_content" android:importantForAccessibility="no" />
+            <Chronometer android:id="@+id/countdown" style="@style/W.Bold" android:layout_width="wrap_content" android:layout_gravity="center" android:gravity="center" android:textSize="19dp" android:ellipsize="none" />
         </FrameLayout>
     </LinearLayout>
 </FrameLayout>

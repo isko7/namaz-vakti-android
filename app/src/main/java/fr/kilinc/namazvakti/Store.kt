@@ -26,6 +26,11 @@ class Store(context: Context) {
         get() = p.getInt("opacity", 100)
         set(v) = p.edit { putInt("opacity", v) }
 
+    /** Taille des éléments de cette sorte de widget, en %. */
+    fun sizes(kind: Kind) = kind.sizes.mapValues { (part, start) -> p.getInt("size:$kind:$part", start) }
+    fun setSize(kind: Kind, part: Part, value: Int) = p.edit { putInt("size:$kind:$part", value) }
+    fun resetSizes(kind: Kind) = p.edit { kind.sizes.keys.forEach { remove("size:$kind:$it") } }
+
     /** Horaire dont la notification a été balayée : elle revient au suivant. */
     var dismissed: Long
         get() = p.getLong("dismissed", 0)

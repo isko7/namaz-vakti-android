@@ -42,6 +42,7 @@
             </intent-filter>
         </activity>
 
+        <activity android:name=".LookActivity" android:exported="false" android:label="@string/look" />
         <activity android:name=".WidgetCityActivity" android:exported="true" android:theme="@style/Dialog" android:excludeFromRecents="true">
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" /></intent-filter>
         </activity>

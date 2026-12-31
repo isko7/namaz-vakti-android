@@ -27,13 +27,8 @@
     </style>
     <style name="W.Bold"><item name="android:textStyle">bold</item></style>
     <style name="CellName" parent="W">
-        <item name="android:layout_height">14dp</item>
         <item name="android:gravity">center</item>
         <item name="android:textAlignment">center</item>
-        <item name="android:autoSizeTextType">uniform</item>
-        <item name="android:autoSizeMinTextSize">7dp</item>
-        <item name="android:autoSizeMaxTextSize">11dp</item>
-        <item name="android:autoSizeStepGranularity">0.5dp</item>
         <item name="android:ellipsize">none</item>
     </style>
     <style name="Cell">
