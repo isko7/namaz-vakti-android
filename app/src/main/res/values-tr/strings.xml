@@ -20,6 +20,14 @@
     <string name="widget_day_name">Günün vakitleri, tek satır</string>
     <string name="widget_line_name">Sıradaki ezan, tek satır</string>
     <string name="widget_mini_name">Sıradaki ezan, mini</string>
+    <string name="widget_clock">Saatli widget\'ı ekle</string>
+    <string name="widget_clock_name">Saat ve günün vakitleri</string>
+    <string name="look">Widget görünümü</string>
+    <string name="look_sky">Gökyüzü</string>
+    <string name="look_light">Açık</string>
+    <string name="look_dark">Koyu</string>
+    <string name="opacity">Arka plan opaklığı: %%%1$d</string>
+    <string name="opacity_label">Arka plan opaklığı</string>
     <string name="widget_waiting">Vakitler için bağlantı bekleniyor.\nAçmak için dokun.</string>
     <string name="open">Namaz Vakti\'yi aç</string>
     <string name="version">Sürüm %1$s</string>

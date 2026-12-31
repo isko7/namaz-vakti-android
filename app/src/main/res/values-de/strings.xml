@@ -20,6 +20,14 @@
     <string name="widget_day_name">Zeiten des Tages, eine Zeile</string>
     <string name="widget_line_name">Nächster Adhan, eine Zeile</string>
     <string name="widget_mini_name">Nächster Adhan, mini</string>
+    <string name="widget_clock">Widget mit Uhrzeit hinzufügen</string>
+    <string name="widget_clock_name">Uhrzeit und Zeiten des Tages</string>
+    <string name="look">Aussehen der Widgets</string>
+    <string name="look_sky">Himmel</string>
+    <string name="look_light">Hell</string>
+    <string name="look_dark">Dunkel</string>
+    <string name="opacity">Deckkraft des Hintergrunds: %1$d %%</string>
+    <string name="opacity_label">Deckkraft des Hintergrunds</string>
     <string name="widget_waiting">Warten auf Verbindung.\nZum Öffnen tippen.</string>
     <string name="open">Namaz Vakti öffnen</string>
     <string name="version">Version %1$s</string>

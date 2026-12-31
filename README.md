@@ -1,6 +1,6 @@
 # Namaz Vakti pour Android
 
-Le site https://namaz-vakti.kilinc.fr (dépôt `namaz-vakti-frontend`) en plein écran, avec sa connexion (compte, Raspis, accès), cinq widgets (moyen, petit, et trois sur une ligne) et une notification avec compte à rebours. Android 8 ou plus récent. Rien ne passe par le Play Store.
+Le site https://namaz-vakti.kilinc.fr (dépôt `namaz-vakti-frontend`) en plein écran, avec sa connexion (compte, Raspis, accès), six widgets (moyen, moyen avec l'heure, petit, et trois sur une ligne) et une notification avec compte à rebours. Android 8 ou plus récent. Rien ne passe par le Play Store.
 
 ## Fonctionnement
 
@@ -8,6 +8,7 @@ Le site https://namaz-vakti.kilinc.fr (dépôt `namaz-vakti-frontend`) en plein 
 - **Horaires** : `GET /api/times/<id>` du site, une fois par jour. Environ une semaine est gardée sur le téléphone.
 - **Compte à rebours** : `Chronometer` d'Android, qui avance chaque seconde sans réveiller l'appli. Une alarme exacte change la couleur à 45 et 10 min, puis l'horaire visé. Le contour avance toutes les 5 min, seulement si le téléphone est déjà réveillé (`Refresh.kt`).
 - **Règles et couleurs** : les mêmes que `public/static/hero.js` et `style.css` du site (`Times.kt`, `Sky.kt`). Si elles changent là-bas, change-les ici.
+- **Aspect** : ciel, clair ou sombre, et opacité du fond, pour tous les widgets (« Widgets » dans le menu ; `Look` dans `Sky.kt`).
 - **Ville** : celle de l'appli, ou celle choisie en posant un widget.
 - **Notification** : désactivée au départ, se règle dans « Widgets » (menu du site, ou appui long sur l'icône). Balayée, elle revient à l'horaire suivant.
 - **Langues** : celles du site, d'après la langue du téléphone (`res/values-*`).

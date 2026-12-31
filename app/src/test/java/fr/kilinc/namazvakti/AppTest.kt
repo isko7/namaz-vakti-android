@@ -152,6 +152,20 @@ class AppTest {
             Refresh.all(context)
             assertTrue(manager.getViewFor(line).findViewById<android.widget.TextView>(R.id.countdown).text.startsWith("00:"))
         }
+        // Heure : les alarmes du téléphone ; ailleurs, l'appli.
+        val clock = manager.createWidget(ClockWidget::class.java, R.layout.widget_empty)
+        val phone = shadowOf(RuntimeEnvironment.getApplication())
+        val alarmApp = android.content.ComponentName("horloge", "horloge.Alarmes")
+        shadowOf(context.packageManager).addActivityIfNotPresent(alarmApp)
+        shadowOf(context.packageManager).addIntentFilterForActivity(alarmApp, android.content.IntentFilter(android.provider.AlarmClock.ACTION_SHOW_ALARMS).apply { addCategory(Intent.CATEGORY_DEFAULT) })
+        store.look = Look.LIGHT; store.opacity = 40
+        Refresh.all(context)
+        manager.getViewFor(clock).findViewById<android.view.View>(R.id.clock).performClick()
+        assertEquals(android.provider.AlarmClock.ACTION_SHOW_ALARMS, phone.nextStartedActivity.action)
+        assertEquals("20 Recep 1448", store.times(1)!!.days[0].hijriFull)
+        manager.getViewFor(clock).performClick()
+        assertEquals(StartActivity::class.java.name, phone.nextStartedActivity.component!!.className)
+        assertEquals(102, manager.getViewFor(clock).findViewById<android.widget.ImageView>(R.id.sky).imageAlpha)
         SmallWidget().onDeleted(context, intArrayOf(small))
         assertEquals(1, store.widgetCity(small))
     }

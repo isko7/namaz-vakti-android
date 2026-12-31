@@ -36,7 +36,7 @@ class RenderTest {
 
     private fun city(lang: String = "fr") = CityTimes(1, "Châteaudun", lang, PRAYERS.zip(names.getValue(lang)).toMap(), (28..31).map { d ->
         val day = LocalDate.of(2026, 12, d)
-        Day(day, hours, hours.mapValues { LocalDateTime.parse("${day}T${it.value}").atZone(paris).toEpochSecond() }, "${d - 9} Recep")
+        Day(day, hours, hours.mapValues { LocalDateTime.parse("${day}T${it.value}").atZone(paris).toEpochSecond() }, "${d - 9} Recep", "${d - 9} Recep 1448")
     })
     private fun time(hms: String, day: Int = 29) = LocalDateTime.parse("2026-12-${day}T$hms").atZone(paris).toEpochSecond()
 
@@ -70,6 +70,7 @@ class RenderTest {
     private fun save(name: String, views: RemoteViews, w: Int, h: Int): Bitmap {
         val parent = FrameLayout(context)
         val view = views.apply(context, parent)
+        view.findViewById<android.widget.TextView>(R.id.clock)?.text = "11:51:05"   // TextClock ne se remplit qu'à l'écran
         val d = context.resources.displayMetrics.density
         view.measure(View.MeasureSpec.makeMeasureSpec((w * d).toInt(), View.MeasureSpec.EXACTLY),
             if (h == 0) View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED) else View.MeasureSpec.makeMeasureSpec((h * d).toInt(), View.MeasureSpec.EXACTLY))
@@ -88,6 +89,7 @@ class RenderTest {
             val state = at(hms, lang)
             save("$lang-petit-$name", Widgets.views(context, state, Kind.SMALL, 155f, 155f), 155, 155)
             save("$lang-moyen-$name", Widgets.views(context, state, Kind.MEDIUM, 330f, 155f), 330, 155)
+            save("$lang-clock-$name", Widgets.views(context, state, Kind.CLOCK, 340f, 155f), 340, 155)
             for (kind in listOf(Kind.DAY, Kind.LINE, Kind.MINI)) save("$lang-${kind.name.lowercase()}-$name", Widgets.views(context, state, kind, kind.w.toFloat(), 70f), kind.w, 70)
             save("$lang-notif-$name", Notif.build(context, state).contentView(), 330, 0)
         }
@@ -97,6 +99,10 @@ class RenderTest {
         // Une ligne : étroite et basse (petits téléphones), puis haute.
         for ((kind, w) in listOf(Kind.DAY to 270, Kind.LINE to 230, Kind.MINI to 110)) save("$lang-${kind.name.lowercase()}-serre", Widgets.views(context, at("07:20:00", lang), kind, w.toFloat(), 50f), w, 50)
         for (kind in listOf(Kind.DAY, Kind.LINE, Kind.MINI)) save("$lang-${kind.name.lowercase()}-haut", Widgets.views(context, at("12:20:00", lang), kind, kind.w + 40f, 100f), kind.w + 40, 100)
+        save("$lang-clock-serre", Widgets.views(context, at("22:10:00", lang), Kind.CLOCK, 270f, 132f), 270, 132)
+        save("$lang-clock-haut", Widgets.views(context, at("22:10:00", lang), Kind.CLOCK, 380f, 220f), 380, 220)
+        for (look in listOf(Look.LIGHT, Look.DARK)) for (opacity in listOf(100, 50)) for (kind in Kind.entries)
+            save("$lang-${look.name.lowercase()}-$opacity-${kind.name.lowercase()}", Widgets.views(context, at("16:36:40", lang), kind, kind.w.toFloat(), kind.h.toFloat(), look, opacity), kind.w, kind.h)
         save("$lang-vide", RemoteViews(context.packageName, R.layout.widget_empty), 155, 155)
     }
 

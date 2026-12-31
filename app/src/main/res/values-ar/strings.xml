@@ -20,6 +20,14 @@
     <string name="widget_day_name">مواقيت اليوم، سطر واحد</string>
     <string name="widget_line_name">الأذان القادم، سطر واحد</string>
     <string name="widget_mini_name">الأذان القادم، مصغرة</string>
+    <string name="widget_clock">إضافة الأداة مع الساعة</string>
+    <string name="widget_clock_name">الساعة ومواقيت اليوم</string>
+    <string name="look">مظهر الأدوات</string>
+    <string name="look_sky">السماء</string>
+    <string name="look_light">فاتح</string>
+    <string name="look_dark">داكن</string>
+    <string name="opacity">عتامة الخلفية: %1$d%%</string>
+    <string name="opacity_label">عتامة الخلفية</string>
     <string name="widget_waiting">بانتظار الاتصال.\nالمس للفتح.</string>
     <string name="open">فتح Namaz Vakti</string>
     <string name="version">الإصدار %1$s</string>

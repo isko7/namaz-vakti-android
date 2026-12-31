@@ -11,7 +11,7 @@ const val ONE_HOUR = 3600L
 
 enum class Level { NORMAL, SOON, URGENT }
 
-class Day(val date: LocalDate, val times: Map<String, String>, val at: Map<String, Long>, val hijri: String)
+class Day(val date: LocalDate, val times: Map<String, String>, val at: Map<String, Long>, val hijri: String, val hijriFull: String = hijri)
 
 class Moment(val prayer: String, val at: Long, val day: Day) { val time get() = day.times.getValue(prayer) }
 
@@ -39,7 +39,8 @@ class CityTimes(val id: Int, val name: String, val lang: String, val names: Map<
                     val times = d.getJSONObject("times")
                     val at = d.getJSONObject("at")
                     Day(LocalDate.parse(d.getString("date")), PRAYERS.associateWith { times.getString(it) }, PRAYERS.associateWith { at.getLong(it) },
-                        if (d.isNull("hijri_short")) "" else d.getString("hijri_short"))
+                        if (d.isNull("hijri_short")) "" else d.getString("hijri_short"),
+                        if (d.isNull("hijri")) "" else d.getString("hijri"))   // avec l'année
                 })
         }
     }

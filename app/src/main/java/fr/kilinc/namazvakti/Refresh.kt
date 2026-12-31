@@ -6,6 +6,8 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.os.Build
+import java.time.LocalDate
+import java.time.ZoneId
 
 /**
  * Redessine les widgets et la notification, puis programme le prochain passage. Entre deux passages, le compte à rebours avance tout
@@ -41,7 +43,8 @@ object Refresh {
         val at = shown.minOf { it.nextChange } * 1000
         if (Build.VERSION.SDK_INT < 31 || alarms.canScheduleExactAlarms()) alarms.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, change)
         else alarms.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, change)
-        alarms.set(AlarmManager.RTC, now + STEP, step)
+        val midnight = LocalDate.now().plusDays(1).atStartOfDay(ZoneId.systemDefault()).toEpochSecond() * 1000   // la date du widget change
+        alarms.set(AlarmManager.RTC, minOf(now + STEP, midnight), step)
     }
 
     private fun pending(context: Context, code: Int) = PendingIntent.getBroadcast(context, code,
