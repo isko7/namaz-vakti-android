@@ -14,6 +14,12 @@
     <string name="widget_small">Kleines Widget hinzufügen</string>
     <string name="widget_medium_name">Zeiten des Tages</string>
     <string name="widget_small_name">Nächster Adhan</string>
+    <string name="widget_day">Zeile mit den Zeiten des Tages hinzufügen</string>
+    <string name="widget_line">Zeile mit dem nächsten Adhan hinzufügen</string>
+    <string name="widget_mini">Mini-Widget hinzufügen</string>
+    <string name="widget_day_name">Zeiten des Tages, eine Zeile</string>
+    <string name="widget_line_name">Nächster Adhan, eine Zeile</string>
+    <string name="widget_mini_name">Nächster Adhan, mini</string>
     <string name="widget_waiting">Warten auf Verbindung.\nZum Öffnen tippen.</string>
     <string name="open">Namaz Vakti öffnen</string>
     <string name="version">Version %1$s</string>

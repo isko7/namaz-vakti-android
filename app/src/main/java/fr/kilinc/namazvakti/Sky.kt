@@ -81,14 +81,15 @@ object Sky {
         val twilight = state.sun > -.25 && state.sun < .25   // bas du ciel orange : bloc plus sombre pour rester lisible
         val paint = Paint(Paint.ANTI_ALIAS_FLAG)
         paint.color = Color.argb(if (twilight) 153 else 107, 6, 14, 34)
-        canvas.drawRoundRect(0f, 0f, w, h, 14f, 14f, paint)
+        val corner = (h / 2).coerceAtMost(14f)
+        canvas.drawRoundRect(0f, 0f, w, h, corner, corner, paint)
         paint.style = Paint.Style.STROKE
         paint.color = Color.argb(36, 255, 255, 255)
         paint.strokeWidth = 1f
-        canvas.drawRoundRect(.5f, .5f, w - .5f, h - .5f, 13.5f, 13.5f, paint)
+        canvas.drawRoundRect(.5f, .5f, w - .5f, h - .5f, corner - .5f, corner - .5f, paint)
 
         val i = 1.5f
-        val r = 12.5f
+        val r = corner - i
         val d = 2 * r
         val path = Path().apply {
             moveTo(w / 2, i)

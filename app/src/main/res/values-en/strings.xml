@@ -14,6 +14,12 @@
     <string name="widget_small">Add the small widget</string>
     <string name="widget_medium_name">Today\'s times</string>
     <string name="widget_small_name">Next adhan</string>
+    <string name="widget_day">Add the line with today\'s times</string>
+    <string name="widget_line">Add the line with the next adhan</string>
+    <string name="widget_mini">Add the mini widget</string>
+    <string name="widget_day_name">Today\'s times, one line</string>
+    <string name="widget_line_name">Next adhan, one line</string>
+    <string name="widget_mini_name">Next adhan, mini</string>
     <string name="widget_waiting">Waiting for a connection.\nTap to open.</string>
     <string name="open">Open Namaz Vakti</string>
     <string name="version">Version %1$s</string>

@@ -1,6 +1,6 @@
 # Namaz Vakti pour Android
 
-Le site https://namaz-vakti.kilinc.fr (dépôt `namaz-vakti-frontend`) en plein écran, avec sa connexion (compte, Raspis, accès), deux widgets et une notification avec compte à rebours. Android 8 ou plus récent. Rien ne passe par le Play Store.
+Le site https://namaz-vakti.kilinc.fr (dépôt `namaz-vakti-frontend`) en plein écran, avec sa connexion (compte, Raspis, accès), cinq widgets (moyen, petit, et trois sur une ligne) et une notification avec compte à rebours. Android 8 ou plus récent. Rien ne passe par le Play Store.
 
 ## Fonctionnement
 

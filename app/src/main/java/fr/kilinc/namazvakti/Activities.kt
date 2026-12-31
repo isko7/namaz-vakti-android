@@ -120,8 +120,7 @@ class SettingsActivity : Activity() {
             title(R.string.widgets)
             note(getString(R.string.widgets_note))
             if (getSystemService(AppWidgetManager::class.java).isRequestPinAppWidgetSupported) {
-                button(R.string.widget_medium) { pin(MediumWidget::class.java) }
-                button(R.string.widget_small) { pin(SmallWidget::class.java) }
+                Kind.entries.forEach { kind -> button(kind.button) { pin(kind.type) } }
             }
         }
     }

@@ -15,6 +15,12 @@
     <string name="widget_small">Ajouter le widget petit</string>
     <string name="widget_medium_name">Horaires du jour</string>
     <string name="widget_small_name">Prochain ezan</string>
+    <string name="widget_day">Ajouter la ligne avec les horaires du jour</string>
+    <string name="widget_line">Ajouter la ligne avec le prochain ezan</string>
+    <string name="widget_mini">Ajouter le mini</string>
+    <string name="widget_day_name">Horaires du jour, une ligne</string>
+    <string name="widget_line_name">Prochain ezan, une ligne</string>
+    <string name="widget_mini_name">Prochain ezan, mini</string>
     <string name="widget_waiting">Horaires en attente du réseau.\nTouche pour ouvrir.</string>
     <string name="open">Ouvrir Namaz Vakti</string>
     <string name="version">Version %1$s</string>

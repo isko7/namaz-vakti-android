@@ -14,6 +14,12 @@
     <string name="widget_small">Küçük widget\'ı ekle</string>
     <string name="widget_medium_name">Günün vakitleri</string>
     <string name="widget_small_name">Sıradaki ezan</string>
+    <string name="widget_day">Günün vakitleri satırını ekle</string>
+    <string name="widget_line">Sıradaki ezan satırını ekle</string>
+    <string name="widget_mini">Mini widget\'ı ekle</string>
+    <string name="widget_day_name">Günün vakitleri, tek satır</string>
+    <string name="widget_line_name">Sıradaki ezan, tek satır</string>
+    <string name="widget_mini_name">Sıradaki ezan, mini</string>
     <string name="widget_waiting">Vakitler için bağlantı bekleniyor.\nAçmak için dokun.</string>
     <string name="open">Namaz Vakti\'yi aç</string>
     <string name="version">Sürüm %1$s</string>
