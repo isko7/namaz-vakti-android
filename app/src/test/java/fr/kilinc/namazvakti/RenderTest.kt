@@ -61,7 +61,7 @@ class RenderTest {
 
     @Test fun format() {
         for ((hms, shown) in listOf("20:59:00" to "10:00:00", "20:59:01" to "09:59:59", "11:51:05" to "01:08:55", "12:00:00" to "01:00:00", "12:00:01" to "00:59:59", "12:52:48" to "00:07:12", "12:59:50" to "00:00:10")) {
-            val text = Widgets.views(context, city().at(ms(hms))!!, true, 340f, 158f).apply(context, FrameLayout(context))
+            val text = Widgets.views(context, city().at(ms(hms))!!, Kind.MEDIUM, 340f, 158f).apply(context, FrameLayout(context))
                 .findViewById<android.widget.TextView>(R.id.countdown).text.toString()
             assertEquals(shown, text)
         }
@@ -86,13 +86,17 @@ class RenderTest {
     private fun day(lang: String) {
         for ((name, hms) in listOf("matin" to "07:20:00", "jour" to "11:51:05", "soir" to "16:36:40", "rouge" to "18:39:48", "nuit" to "22:10:00")) {
             val state = at(hms, lang)
-            save("$lang-petit-$name", Widgets.views(context, state, false, 155f, 155f), 155, 155)
-            save("$lang-moyen-$name", Widgets.views(context, state, true, 330f, 155f), 330, 155)
+            save("$lang-petit-$name", Widgets.views(context, state, Kind.SMALL, 155f, 155f), 155, 155)
+            save("$lang-moyen-$name", Widgets.views(context, state, Kind.MEDIUM, 330f, 155f), 330, 155)
+            for (kind in listOf(Kind.DAY, Kind.LINE, Kind.MINI)) save("$lang-${kind.name.lowercase()}-$name", Widgets.views(context, state, kind, kind.w.toFloat(), 70f), kind.w, 70)
             save("$lang-notif-$name", Notif.build(context, state).contentView(), 330, 0)
         }
-        save("$lang-moyen-serre", Widgets.views(context, at("22:10:00", lang), true, 270f, 132f), 270, 132)
-        save("$lang-petit-serre", Widgets.views(context, at("22:10:00", lang), false, 110f, 110f), 110, 110)
-        save("$lang-moyen-haut", Widgets.views(context, at("22:10:00", lang), true, 380f, 220f), 380, 220)
+        save("$lang-moyen-serre", Widgets.views(context, at("22:10:00", lang), Kind.MEDIUM, 270f, 132f), 270, 132)
+        save("$lang-petit-serre", Widgets.views(context, at("22:10:00", lang), Kind.SMALL, 110f, 110f), 110, 110)
+        save("$lang-moyen-haut", Widgets.views(context, at("22:10:00", lang), Kind.MEDIUM, 380f, 220f), 380, 220)
+        // Une ligne : étroite et basse (petits téléphones), puis haute.
+        for ((kind, w) in listOf(Kind.DAY to 270, Kind.LINE to 230, Kind.MINI to 110)) save("$lang-${kind.name.lowercase()}-serre", Widgets.views(context, at("07:20:00", lang), kind, w.toFloat(), 50f), w, 50)
+        for (kind in listOf(Kind.DAY, Kind.LINE, Kind.MINI)) save("$lang-${kind.name.lowercase()}-haut", Widgets.views(context, at("12:20:00", lang), kind, kind.w + 40f, 100f), kind.w + 40, 100)
         save("$lang-vide", RemoteViews(context.packageName, R.layout.widget_empty), 155, 155)
     }
 

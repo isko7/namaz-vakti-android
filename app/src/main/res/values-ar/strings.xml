@@ -14,6 +14,12 @@
     <string name="widget_small">إضافة الأداة الصغيرة</string>
     <string name="widget_medium_name">مواقيت اليوم</string>
     <string name="widget_small_name">الأذان القادم</string>
+    <string name="widget_day">إضافة سطر مواقيت اليوم</string>
+    <string name="widget_line">إضافة سطر الأذان القادم</string>
+    <string name="widget_mini">إضافة الأداة المصغرة</string>
+    <string name="widget_day_name">مواقيت اليوم، سطر واحد</string>
+    <string name="widget_line_name">الأذان القادم، سطر واحد</string>
+    <string name="widget_mini_name">الأذان القادم، مصغرة</string>
     <string name="widget_waiting">بانتظار الاتصال.\nالمس للفتح.</string>
     <string name="open">فتح Namaz Vakti</string>
     <string name="version">الإصدار %1$s</string>

@@ -146,6 +146,12 @@ class AppTest {
         assertNotNull(context.getSystemService(JobScheduler::class.java).getPendingJob(2))
         store.saveTimes(2, answer(30, 2)); Refresh.all(context)
         assertEquals(0xFFFFB547.toInt(), manager.getViewFor(small).findViewById<android.widget.TextView>(R.id.countdown).currentTextColor)
+        for (kind in listOf(Kind.DAY, Kind.LINE, Kind.MINI)) {
+            val line = manager.createWidget(kind.type, R.layout.widget_empty)
+            assertTrue(line in Widgets.ids(context))
+            Refresh.all(context)
+            assertTrue(manager.getViewFor(line).findViewById<android.widget.TextView>(R.id.countdown).text.startsWith("00:"))
+        }
         SmallWidget().onDeleted(context, intArrayOf(small))
         assertEquals(1, store.widgetCity(small))
     }
